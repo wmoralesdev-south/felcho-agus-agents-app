@@ -1,6 +1,6 @@
 # DotnetPoc — agent APIs
 
-Multi-service ASP.NET Core **minimal APIs** (not MVC): three independent agent services plus shared contracts and infrastructure.
+Multi-service ASP.NET Core minimal APIs: three independent agent services plus shared contracts and infrastructure.
 
 | Service | Project | Port (local dev) |
 |---------|---------|-------------------|
@@ -57,7 +57,7 @@ curl -s http://localhost:5124/health
 curl -s http://localhost:5125/health
 ```
 
-**Stub endpoints**:
+**Sample requests**:
 
 ```bash
 curl -s -X POST http://localhost:5123/customers -H "Content-Type: application/json" -d '{"displayName":"Ada"}'
@@ -67,9 +67,9 @@ curl -s -X POST http://localhost:5125/exports/generate -H "Content-Type: applica
 
 ## Layout
 
-- `src/IngestionAgent.Api` — customer ingestion (stub)
-- `src/FameAgent.Api` — plan eligibility (stub)
-- `src/OutputGenerationAgent.Api` — PDF/PPT/XLS output (stub)
+- `src/IngestionAgent.Api` — customer ingestion
+- `src/FameAgent.Api` — plan eligibility
+- `src/OutputGenerationAgent.Api` — PDF/PPT/XLS output
 - `src/Shared.Contracts` — shared DTOs
 - `src/Shared.Infrastructure` — cross-cutting registration helpers
 
