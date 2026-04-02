@@ -1,0 +1,6 @@
+@FameAgent.Api_HostAddress = http://localhost:5241
+
+GET {{FameAgent.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
