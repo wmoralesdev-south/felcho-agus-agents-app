@@ -1,0 +1,20 @@
+---
+description: Prefer Git Flow; never commit or push directly to main
+---
+
+# Git workflow
+
+When the user asks for commits, branches, merges, or releases:
+
+- **Do not** commit directly to `main` (or `master`). Do not check out `main` to land work unless merging via PR or an explicit fast-forward after review.
+- **Prefer Git Flow**: create a `feature/*`, `fix/*`, or `release/*` branch from the appropriate base (typically `develop` if it exists, otherwise a named integration branch). If the repo only has `main`, create `feature/<short-slug>` from `main` and open a PR rather than committing on `main`.
+- Use conventional, scoped commit messages when the user expects git-flow style (e.g. `feat(scope): description`).
+- If the user explicitly asks to commit on `main` for an emergency hotfix, confirm that exception before doing it.
+
+```text
+# Preferred flow (example)
+git checkout develop   # or main if no develop
+git checkout -b feature/my-change
+# ... commits on feature branch ...
+# merge via PR or: git checkout develop && git merge --no-ff feature/my-change
+```
