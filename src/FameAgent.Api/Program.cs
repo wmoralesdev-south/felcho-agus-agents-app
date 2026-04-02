@@ -32,7 +32,7 @@ app.MapPost("/eligibility/analyze", (EligibilityAnalyzeRequest request) =>
         CustomerId: request.CustomerId,
         PlanCode: request.PlanCode,
         IsEligible: true,
-        MatchedRules: ["bootstrap-rule"]);
+        MatchedRules: []);
     return Results.Ok(decision);
 })
 .WithName("AnalyzeEligibility")

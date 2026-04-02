@@ -33,11 +33,11 @@ app.MapPost("/exports/generate", (ExportRequest request) =>
         OutputFormat.Pdf => "report.pdf",
         OutputFormat.PowerPoint => "report.pptx",
         OutputFormat.Spreadsheet => "report.xlsx",
-        _ => "report.bin"
+        _ => "report.bin",
     };
 
     return Results.Ok(new ExportResponse(
-        Message: "Stub: no binary generated yet.",
+        Message: "No file generated.",
         Format: request.Format,
         ArtifactName: artifactName));
 })
